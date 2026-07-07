@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXOZ DIYABLO | منصة الخدمات الرقمية</title>
+  <meta name="description" content="منصة خدمات رقمية بتصميم داكن بنفسجي وأسود." />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo3d" aria-label="EXOZ DIYABLO logo">
+          <div class="logo-cube"></div>
+          <div class="logo-face">ED</div>
+        </div>
+
+        <div>
+          <h1>EXOZ DIYABLO</h1>
+          <p>منصة خدمات رقمية وهوية داكنة احترافية</p>
+        </div>
+      </div>
+
+      <div class="dev-box">
+        <h3>المطورون</h3>
+        <div class="dev-names">
+          <span class="pill">exoz</span>
+          <span class="pill">DIYABLO</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <button class="nav-link active" data-section="dashboard">لوحة التحكم</button>
+        <button class="nav-link" data-section="new-order">طلب جديد</button>
+        <button class="nav-link" data-section="rashq">خدمات الرشق</button>
+        <button class="nav-link" data-section="tools">أدوات</button>
+        <button class="nav-link" data-section="design">تصميم</button>
+        <button class="nav-link" data-section="subs">اشتراكات</button>
+        <button class="nav-link" data-section="programming">برمجه</button>
+        <button class="nav-link" data-section="courses">كورسات</button>
+        <button class="nav-link" data-section="books">كتب</button>
+        <button class="nav-link" data-section="software">برامج</button>
+        <button class="nav-link" data-section="orders">طلباتي</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-balance">
+          <span>الرصيد التجريبي</span>
+          <strong id="sidebarBalance">5,081 EGP</strong>
+        </div>
+        <button class="btn ghost full" id="clearOrdersBtn">مسح الطلبات التجريبية</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-area">
+          <h2 id="pageTitle">منصة الخدمات الرقمية</h2>
+          <p id="pageSubtitle">نسخة Frontend منظمة جاهزة للتعديل والنشر المجاني.</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn" data-go="new-order">ابدأ الطلب</button>
+          <button class="btn secondary" id="projectStatusBtn">حالة المشروع</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="section active" id="dashboard">
+        <div class="stats">
+          <div class="card stat-card">
+            <div class="stat-label">إجمالي الأقسام</div>
+            <div class="stat-value" id="categoriesCount">0</div>
+            <div class="stat-note">الأقسام الأساسية للمنصة</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">الخدمات المعروضة</div>
+            <div class="stat-value" id="servicesCount">0</div>
+            <div class="stat-note">قابلة للتعديل من js/data.js</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">طلبات تجريبية</div>
+            <div class="stat-value" id="ordersCount">0</div>
+            <div class="stat-note">محفوظة مؤقتًا داخل المتصفح</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">الهوية البصرية</div>
+            <div class="stat-value">ED</div>
+            <div class="stat-note">EXOZ + DIYABLO</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card panel">
+            <div class="panel-head">
+              <div>
+                <h3>الأقسام الرئيسية</h3>
+                <p class="small">دي بنية عامة جاهزة، والخدمات النهائية تتغير من ملف البيانات.</p>
+              </div>
+            </div>
+
+            <div class="category-chips" id="categoryChips"></div>
+            <div class="products-grid" id="dashboardPreview"></div>
+          </div>
+
+          <div class="card panel">
+            <h3>طلب سريع</h3>
+            <p class="small">نموذج تجريبي بدون API أو قاعدة بيانات. الطلب يُحفظ محليًا فقط.</p>
+
+            <form id="quickOrderForm">
+              <div class="field">
+                <label for="quickCategory">القسم</label>
+                <select class="select" id="quickCategory" required></select>
+              </div>
+
+              <div class="field">
+                <label for="quickService">الخدمة</label>
+                <select class="select" id="quickService" required></select>
+              </div>
+
+              <div class="field">
+                <label for="quickLink">الرابط / الوصف</label>
+                <input class="input" id="quickLink" placeholder="أدخل الرابط أو وصف الطلب" required />
+              </div>
+
+              <div class="field">
+                <label for="quickQty">الكمية</label>
+                <input class="input" type="number" id="quickQty" value="1" min="1" required />
+              </div>
+
+              <div class="summary-box">
+                <div class="summary-row">
+                  <span>السعر التقديري</span>
+                  <strong id="quickTotal">0 EGP</strong>
+                </div>
+                <div class="summary-row">
+                  <span>الحالة</span>
+                  <strong>جاهز للربط لاحقًا</strong>
+                </div>
+              </div>
+
+              <button class="btn full submit-space" type="submit">إرسال الطلب التجريبي</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3>ملاحظات قبل التوسع</h3>
+          <div class="list">
+            <div class="list-item">
+              <div>
+                <strong>النسخة دي Frontend فقط</strong>
+                <div class="muted">تنفع للنشر المجاني على Netlify أو GitHub Pages، لكن لا تضع فيها API Key أو بيانات حساسة.</div>
+              </div>
+              <span class="badge">مهم</span>
+            </div>
+
+            <div class="list-item">
+              <div>
+                <strong>الطلبات هنا تجريبية</strong>
+                <div class="muted">يتم حفظها في LocalStorage داخل المتصفح فقط، وليست قاعدة بيانات حقيقية.</div>
+              </div>
+              <span class="badge">Prototype</span>
+            </div>
+
+            <div class="list-item">
+              <div>
+                <strong>المرحلة التالية</strong>
+                <div class="muted">لو محتاج Login و API و Payments و Orders حقيقية، لازم Backend منفصل.</div>
+              </div>
+              <span class="badge">Backend</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW ORDER -->
+      <section class="section" id="new-order">
+        <div class="grid-2">
+          <div class="card panel">
+            <h3>طلب جديد</h3>
+            <p class="small">اختار القسم والخدمة واكتب بيانات الطلب. هذا نموذج قابل للتطوير لاحقًا.</p>
+
+            <form id="newOrderForm" class="order-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="orderCategory">القسم</label>
+                  <select class="select" id="orderCategory" required></select>
+                </div>
+
+                <div class="field">
+                  <label for="orderService">الخدمة</label>
+                  <select class="select" id="orderService" required></select>
+                </div>
+
+                <div class="field full">
+                  <label for="orderLink">الرابط / الوصف</label>
+                  <input class="input" id="orderLink" placeholder="مثال: رابط حساب / رابط منشور / وصف المطلوب" required />
+                </div>
+
+                <div class="field">
+                  <label for="orderQty">الكمية</label>
+                  <input class="input" type="number" id="orderQty" value="1" min="1" required />
+                </div>
+
+                <div class="field">
+                  <label for="orderNotes">ملاحظات اختيارية</label>
+                  <input class="input" id="orderNotes" placeholder="أي تفاصيل إضافية" />
+                </div>
+              </div>
+
+              <div class="summary-box">
+                <div class="summary-row">
+                  <span>السعر التقديري</span>
+                  <strong id="orderTotal">0 EGP</strong>
+                </div>
+                <div class="summary-row">
+                  <span>طريقة التنفيذ</span>
+                  <strong>يدوي / API لاحقًا</strong>
+                </div>
+              </div>
+
+              <button class="btn full submit-space" type="submit">تأكيد الطلب</button>
+            </form>
+          </div>
+
+          <div class="card panel">
+            <h3>تفاصيل الخدمة</h3>
+            <div id="selectedServiceDetails" class="service-details"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY SECTIONS -->
+   <section class="section" id="rashq">
+  <div class="card panel">
+    <div class="panel-head">
+      <div>
+        <h3>خدمات الرشق</h3>
+        <p class="small">ابحث عن الخدمة المناسبة، ثم اختر الكمية وسيتم تنفيذ الطلب يدويًا بعد المراجعة.</p>
+      </div>
+
+      <div class="rashq-counter">
+        <span>عدد النتائج</span>
+        <strong id="rashqCount">0</strong>
+      </div>
+    </div>
+
+    <div class="rashq-toolbar">
+      <div class="field toolbar-field">
+        <label for="rashqSearchInput">بحث عن خدمة</label>
+        <input
+          class="input"
+          id="rashqSearchInput"
+          placeholder="مثال: Instagram, TikTok, Followers, Views"
+        />
+      </div>
+
+      <div class="field toolbar-field">
+        <label for="rashqPlatformFilter">فلترة حسب المنصة</label>
+        <select class="select" id="rashqPlatformFilter">
+          <option value="all">كل المنصات</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+          <option value="facebook">Facebook</option>
+          <option value="telegram">Telegram</option>
+          <option value="twitter">Twitter / X</option>
+          <option value="spotify">Spotify</option>
+          <option value="snapchat">Snapchat</option>
+          <option value="other">أخرى</option>
+        </select>
+      </div>
+
+      <div class="field toolbar-field">
+        <label for="rashqSortFilter">ترتيب النتائج</label>
+        <select class="select" id="rashqSortFilter">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="price-low">الأرخص أولًا</option>
+          <option value="price-high">الأعلى سعرًا أولًا</option>
+          <option value="min-low">أقل حد أدنى</option>
+          <option value="max-high">أكبر حد أقصى</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="rashqGrid"></div>
+
+    <div class="rashq-pagination">
+      <button class="btn secondary" id="rashqLoadMoreBtn" type="button">
+        عرض المزيد
+      </button>
+    </div>
+  </div>
+</section>
+
+      <section class="section" id="tools">
+        <div class="card panel">
+          <h3>أدوات</h3>
+          <p class="small">أدوات تحليل، توليد، فحص، أو خدمات utility.</p>
+          <div class="products-grid" id="toolsGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="design">
+        <div class="card panel">
+          <h3>تصميم</h3>
+          <p class="small">تصميم سوشيال، شعارات، هويات، واجهات، مطبوعات.</p>
+          <div class="products-grid" id="designGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="subs">
+        <div class="card panel">
+          <h3>اشتراكات</h3>
+          <p class="small">اشتراكات شهرية أو دورية لأدوات أو خدمات رقمية.</p>
+          <div class="products-grid" id="subsGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="programming">
+        <div class="card panel">
+          <h3>برمجه</h3>
+          <p class="small">مواقع، لوحات تحكم، APIs، وحلول خاصة.</p>
+          <div class="products-grid" id="programmingGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="courses">
+        <div class="card panel">
+          <h3>كورسات</h3>
+          <p class="small">كورسات رقمية في مجالات متنوعة.</p>
+          <div class="products-grid" id="coursesGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="books">
+        <div class="card panel">
+          <h3>كتب</h3>
+          <p class="small">كتب رقمية أو تعليمية أو مرجعية.</p>
+          <div class="products-grid" id="booksGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="software">
+        <div class="card panel">
+          <h3>برامج</h3>
+          <p class="small">برامج وأدوات وتطبيقات قابلة للعرض والطلب.</p>
+          <div class="products-grid" id="softwareGrid"></div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="section" id="orders">
+        <div class="card panel">
+          <div class="panel-head">
+            <div>
+              <h3>طلباتي</h3>
+              <p class="small">طلبات تجريبية محفوظة في المتصفح فقط.</p>
+            </div>
+            <button class="btn secondary" id="refreshOrdersBtn">تحديث</button>
+          </div>
+
+          <div class="orders-list" id="ordersList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
